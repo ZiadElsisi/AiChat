@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grok Group Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <div id="login-screen" class="screen active">
+            <div class="glass-card login-card">
+                <h1>Group Chat</h1>
+                <p>Enter your name to join</p>
+                <form id="login-form">
+                    <input type="text" id="username-input" placeholder="Your Name" required autocomplete="off">
+                    <input type="password" id="api-key-input" placeholder="Grok API Key (Optional if saved)">
+                    <button type="submit" class="btn-primary">Join Chat</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="chat-screen" class="screen">
+            <div class="glass-card chat-card">
+                <header class="chat-header">
+                    <div class="header-info">
+                        <h2>Group Chat</h2>
+                        <span class="status-dot"></span>
+                        <span class="status-text">Live</span>
+                    </div>
+                    <div class="header-actions">
+                        <button id="clear-btn" class="btn-text" title="Clear Chat">Clear</button>
+                        <button id="logout-btn" class="btn-text">Leave</button>
+                    </div>
+                </header>
+
+                <div id="messages-container" class="messages-area">
+                    <!-- Messages will appear here -->
+                    <div class="message system-message">
+                        <p>Welcome to the chat! Messages sync between tabs.</p>
+                    </div>
+                </div>
+
+                <form id="message-form" class="input-area">
+                    <input type="text" id="message-input" placeholder="Type a message..." required autocomplete="off">
+                    <button type="submit" class="btn-send">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
