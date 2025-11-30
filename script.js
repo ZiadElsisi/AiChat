@@ -163,9 +163,22 @@ async function addMessage(msg) {
     }
 }
 
+// State for polling optimization
+let lastMessagesJSON = '';
+
 // Render Messages
 async function loadMessages() {
     const messages = await getMessages();
+    const currentJSON = JSON.stringify(messages);
+
+    // Only re-render if data has changed
+    if (currentJSON === lastMessagesJSON) {
+        return;
+    }
+
+    // Update cache
+    lastMessagesJSON = currentJSON;
+
     messagesContainer.innerHTML = '';
 
     if (messages.length === 0) {
